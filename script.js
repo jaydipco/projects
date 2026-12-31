@@ -1,6 +1,9 @@
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const header = $('#header'), hero = $('.hero'), nav = $('#nav'), burger = $('.burger'), dropdowns = $$('.drop');
+const processSection = $('#process');
+const processSteps = processSection ? $$('.timeline li', processSection) : [];
+const processPin = matchMedia('(min-width: 1151px) and (prefers-reduced-motion: no-preference)');
 
 function setMenu(open) {
   nav.classList.toggle('open', open);
@@ -15,20 +18,24 @@ function closeDropdowns(except = null) {
     $('.nav-toggle', drop).setAttribute('aria-expanded', String(open));
   });
 }
-burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+if (burger && nav) {
+  burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+}
 dropdowns.forEach(drop => {
   $('.nav-toggle', drop).addEventListener('click', () => {
     closeDropdowns(drop.classList.contains('open') ? null : drop);
   });
 });
-nav.addEventListener('click', e => {
-  if (e.target.closest('a, [data-enquire]')) {
-    setMenu(false);
-  }
-});
+if (nav) {
+  nav.addEventListener('click', e => {
+    if (e.target.closest('a, [data-enquire]')) {
+      setMenu(false);
+    }
+  });
+}
 document.addEventListener('click', e => {
   if (!e.target.closest('.drop')) closeDropdowns();
-  if (!header.contains(e.target)) setMenu(false);
+  if (header && !header.contains(e.target) && nav && burger) setMenu(false);
 });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
@@ -36,9 +43,9 @@ document.addEventListener('keydown', e => {
   if (openDropdown) {
     closeDropdowns();
     $('.nav-toggle', openDropdown).focus();
-  } else if (nav.classList.contains('open')) {
+  } else if (nav && nav.classList.contains('open')) {
     setMenu(false);
-    burger.focus();
+    if (burger) burger.focus();
   }
 });
 
@@ -47,72 +54,163 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 function updateHeroParallax() {
   if (!hero || reduceMotion.matches) return;
   const progress = Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / hero.offsetHeight));
-  hero.style.setProperty('--hero-parallax', `${progress * 42}px`);
+  hero.style.setProperty('--hero-parallax', `${progress * 64}px`);
+  hero.style.setProperty('--hero-zoom', `${1.12 + progress * 0.08}`);
+}
+function updateProcessProgress() {
+  if (!processSection || !processSteps.length) return;
+  processSection.classList.toggle('is-pinned', processPin.matches);
+  if (!processPin.matches) {
+    processSection.style.removeProperty('--process-progress');
+    processSteps.forEach(step => {
+      step.classList.remove('is-active', 'is-complete');
+      step.removeAttribute('aria-current');
+    });
+    return;
+  }
+
+  const scrollDistance = processSection.offsetHeight - innerHeight;
+  const progress = scrollDistance > 0
+    ? Math.min(1, Math.max(0, -processSection.getBoundingClientRect().top / scrollDistance))
+    : 0;
+  const activeIndex = Math.min(Math.floor(progress * processSteps.length), processSteps.length - 1);
+  processSection.style.setProperty('--process-progress', `${progress * 100}%`);
+  processSteps.forEach((step, index) => {
+    const active = index === activeIndex;
+    step.classList.toggle('is-active', active);
+    step.classList.toggle('is-complete', index < activeIndex);
+    if (active) step.setAttribute('aria-current', 'step');
+    else step.removeAttribute('aria-current');
+  });
 }
 updateHeroParallax();
+updateProcessProgress();
 addEventListener('scroll', () => {
   const currentScrollY = window.scrollY;
 
-  header.classList.toggle('stuck', currentScrollY > 40);
-  header.classList.toggle('hidden', currentScrollY > lastScrollY && currentScrollY > 120);
+  if (header) {
+    header.classList.toggle('stuck', currentScrollY > 40);
+    header.classList.toggle('hidden', currentScrollY > lastScrollY && currentScrollY > 120);
+  }
   updateHeroParallax();
+  updateProcessProgress();
 
   if (currentScrollY < lastScrollY || currentScrollY <= 40) {
-    header.classList.remove('hidden');
+    if (header) header.classList.remove('hidden');
   }
 
   lastScrollY = currentScrollY;
 }, { passive: true });
+addEventListener('resize', updateProcessProgress, { passive: true });
+processPin.addEventListener('change', updateProcessProgress);
+
+const projectMapElement = $('#projectMap');
+if (projectMapElement) {
+  if (!window.L) {
+    console.error('Leaflet did not load; the project map is unavailable.');
+    projectMapElement.classList.add('map-unavailable');
+    projectMapElement.textContent = 'The interactive map could not load. Project locations are listed below.';
+  } else {
+    const projectLocations = [
+      { name: 'Northbridge', city: 'Perth', state: 'WA', coordinates: [-31.9474, 115.8585] },
+      { name: 'Fortitude Valley', city: 'Brisbane', state: 'QLD', coordinates: [-27.457, 153.032] },
+      { name: 'Surry Hills', city: 'Sydney', state: 'NSW', coordinates: [-33.886, 151.211] },
+      { name: 'Fitzroy', city: 'Melbourne', state: 'VIC', coordinates: [-37.798, 144.9786] }
+    ];
+    const projectMap = L.map(projectMapElement, { scrollWheelZoom: false });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+    }).addTo(projectMap);
+    projectMap.fitBounds(
+      L.latLngBounds(projectLocations.map(location => location.coordinates)),
+      { padding: [36, 36], maxZoom: 5 }
+    );
+    projectLocations.forEach((location, index) => {
+      const label = `${location.name}, ${location.city}, ${location.state}`;
+      const icon = L.divIcon({
+        className: 'project-map-marker',
+        html: `<span class="project-map-marker-inner"><span>${index + 1}</span></span>`,
+        iconSize: [36, 36],
+        iconAnchor: [18, 36],
+        popupAnchor: [0, -34]
+      });
+      L.marker(location.coordinates, {
+        title: label,
+        alt: `Project location ${index + 1}: ${label}`,
+        icon
+      }).addTo(projectMap).bindPopup(`<strong>${location.name}</strong><br>${location.city}, ${location.state}`);
+    });
+  }
+}
 
 // Hero slider
 const slides = $$('.slide'), dots = $('.dots');
-let current = 0;
-function show(i) {
-  current = (i + slides.length) % slides.length;
-  slides.forEach((s, n) => { s.classList.toggle('on', n === current); s.setAttribute('aria-hidden', n !== current); });
-  $$('button', dots).forEach((d, n) => d.setAttribute('aria-current', n === current));
+if (slides.length && dots) {
+  let current = 0;
+  function show(i) {
+    current = (i + slides.length) % slides.length;
+    slides.forEach((s, n) => { s.classList.toggle('on', n === current); s.setAttribute('aria-hidden', n !== current); });
+    $$('button', dots).forEach((d, n) => d.setAttribute('aria-current', n === current));
+  }
+  slides.forEach((_, n) => {
+    const dot = document.createElement('button');
+    dot.setAttribute('aria-label', `Show image ${n + 1}`);
+    dot.addEventListener('click', () => show(n));
+    dots.append(dot);
+  });
+  $$('[data-dir]').forEach(b => b.addEventListener('click', () => show(current + Number(b.dataset.dir))));
+  show(0);
 }
-slides.forEach((_, n) => {
-  const dot = document.createElement('button');
-  dot.setAttribute('aria-label', `Show image ${n + 1}`);
-  dot.addEventListener('click', () => show(n));
-  dots.append(dot);
-});
-$$('[data-dir]').forEach(b => b.addEventListener('click', () => show(current + Number(b.dataset.dir))));
-show(0);
 
 // Project gallery
 const viewAll = $('#viewAll'), extras = $$('#gallery figure').slice(4);
-viewAll.addEventListener('click', () => {
-  const open = viewAll.getAttribute('aria-expanded') !== 'true';
-  extras.forEach(f => f.hidden = !open);
-  viewAll.setAttribute('aria-expanded', open);
-  viewAll.textContent = open ? 'Show Fewer Projects' : 'View All Projects';
-});
+if (viewAll) {
+  viewAll.addEventListener('click', () => {
+    const open = viewAll.getAttribute('aria-expanded') !== 'true';
+    extras.forEach(f => f.hidden = !open);
+    viewAll.setAttribute('aria-expanded', open);
+    viewAll.textContent = open ? 'Show Fewer Projects' : 'View All Projects';
+  });
+}
 
 // Enquiry modal (the native dialog also closes with Escape)
 const modal = $('#modal'), form = $('#form'), status = $('#status');
-$$('[data-enquire]').forEach(b => b.addEventListener('click', () => { status.textContent = ''; modal.showModal(); }));
-$('.close').addEventListener('click', () => modal.close());
+if (modal && form) {
+  $$('[data-enquire]').forEach(b => b.addEventListener('click', () => { status.textContent = ''; modal.showModal(); }));
+  $('.close').addEventListener('click', () => modal.close());
 
-function check(field) {
-  const value = field.value.trim();
-  let error = '';
-  if (!value) error = field.name === 'type' ? 'Select a project type.' : `Enter your ${field.name === 'name' ? 'full name' : field.name}.`;
-  else if (field.name === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) error = 'Enter an email like name@example.com.';
-  else if (field.name === 'phone' && (!/^\+?[\d\s()-]+$/.test(value) || value.replace(/\D/g, '').length < 8)) error = 'Enter a phone number with at least 8 digits.';
-  field.setAttribute('aria-invalid', Boolean(error));
-  field.parentElement.querySelector('small').textContent = error;
-  return !error;
+  function check(field) {
+    const value = field.value.trim();
+    let error = '';
+    if (!value) error = field.name === 'type' ? 'Select a project type.' : `Enter your ${field.name === 'name' ? 'full name' : field.name}.`;
+    else if (field.name === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) error = 'Enter an email like name@example.com.';
+    else if (field.name === 'phone' && (!/^\+?[\d\s()-]+$/.test(value) || value.replace(/\D/g, '').length < 8)) error = 'Enter a phone number with at least 8 digits.';
+    field.setAttribute('aria-invalid', Boolean(error));
+    field.parentElement.querySelector('small').textContent = error;
+    return !error;
+  }
+  const fields = $$('input, select, textarea', form);
+  fields.forEach(f => f.addEventListener('input', () => { status.textContent = ''; if (f.getAttribute('aria-invalid') === 'true') check(f); }));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const invalid = fields.filter(f => !check(f));
+    if (invalid.length) return invalid[0].focus();
+    status.textContent = 'Your details passed the checks. This is a demonstration, so nothing was sent. To enquire, call 03 9749 4950 or email admin@citihomesvic.com.au.';
+  });
 }
-const fields = $$('input, select, textarea', form);
-fields.forEach(f => f.addEventListener('input', () => { status.textContent = ''; if (f.getAttribute('aria-invalid') === 'true') check(f); }));
-form.addEventListener('submit', e => {
-  e.preventDefault();
-  const invalid = fields.filter(f => !check(f));
-  if (invalid.length) return invalid[0].focus();
-  status.textContent = 'Your details passed the checks. This is a demonstration, so nothing was sent. To enquire, call 03 9749 4950 or email admin@citihomesvic.com.au.';
-});
+
+const quickEnquiryForm = $('#quickEnquiryForm');
+const quickEnquiryStatus = $('#quickEnquiryStatus');
+if (quickEnquiryForm && quickEnquiryStatus) {
+  quickEnquiryForm.addEventListener('submit', event => {
+    event.preventDefault();
+    quickEnquiryStatus.textContent = 'Demo only: no enquiry was sent or stored. Please call 03 9749 4950 to enquire.';
+  });
+  quickEnquiryForm.addEventListener('input', () => {
+    quickEnquiryStatus.textContent = '';
+  });
+}
 
 // Broken image fallback; the logo falls back to text
 $$('img').forEach(img => {
@@ -121,7 +219,8 @@ $$('img').forEach(img => {
   else img.addEventListener('error', fail);
 });
 
-$('#year').textContent = new Date().getFullYear();
+const year = $('#year');
+if (year) year.textContent = new Date().getFullYear();
 
 // Scroll reveal
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
