@@ -105,11 +105,16 @@ addEventListener('resize', updateProcessProgress, { passive: true });
 processPin.addEventListener('change', updateProcessProgress);
 
 const projectMapElement = $('#projectMap');
+const locationRail = $('#locationRail');
+const locationCards = $$('.location-card');
+const previousLocationButton = $('.location-scroll-prev');
+const nextLocationButton = $('.location-scroll-next');
 if (projectMapElement) {
   if (!window.L) {
     console.error('Leaflet did not load; the project map is unavailable.');
     projectMapElement.classList.add('map-unavailable');
-    projectMapElement.textContent = 'The interactive map could not load. Project locations are listed below.';
+    projectMapElement.textContent = 'The interactive map could not load. Project locations are shown in the cards.';
+    locationCards.forEach(card => { card.disabled = true; });
   } else {
     const projectLocations = [
       { name: 'Northbridge', city: 'Perth', state: 'WA', coordinates: [-31.9474, 115.8585] },
@@ -117,7 +122,11 @@ if (projectMapElement) {
       { name: 'Surry Hills', city: 'Sydney', state: 'NSW', coordinates: [-33.886, 151.211] },
       { name: 'Fitzroy', city: 'Melbourne', state: 'VIC', coordinates: [-37.798, 144.9786] }
     ];
-    const projectMap = L.map(projectMapElement, { scrollWheelZoom: false });
+    const projectMap = L.map(projectMapElement, {
+      scrollWheelZoom: false,
+      attributionControl: false
+    });
+    L.control.attribution({ position: 'topright' }).addTo(projectMap);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
@@ -126,6 +135,7 @@ if (projectMapElement) {
       L.latLngBounds(projectLocations.map(location => location.coordinates)),
       { padding: [36, 36], maxZoom: 5 }
     );
+    const projectMarkers = [];
     projectLocations.forEach((location, index) => {
       const label = `${location.name}, ${location.city}, ${location.state}`;
       const icon = L.divIcon({
@@ -135,13 +145,61 @@ if (projectMapElement) {
         iconAnchor: [18, 36],
         popupAnchor: [0, -34]
       });
-      L.marker(location.coordinates, {
+      const marker = L.marker(location.coordinates, {
         title: label,
         alt: `Project location ${index + 1}: ${label}`,
         icon
-      }).addTo(projectMap).bindPopup(`<strong>${location.name}</strong><br>${location.city}, ${location.state}`);
+      });
+      marker.addTo(projectMap).bindPopup(`<strong>${location.name}</strong><br>${location.city}, ${location.state}`);
+      marker.on('click', () => {
+        locationCards.forEach((card, cardIndex) => {
+          card.setAttribute('aria-pressed', String(cardIndex === index));
+        });
+      });
+      projectMarkers.push(marker);
+    });
+    locationCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const index = Number(card.dataset.locationIndex);
+        const location = projectLocations[index];
+        const marker = projectMarkers[index];
+        if (!location || !marker) {
+          console.error(`No project map location exists for card ${card.dataset.locationIndex}.`);
+          return;
+        }
+        locationCards.forEach((locationCard, cardIndex) => {
+          locationCard.setAttribute('aria-pressed', String(cardIndex === index));
+        });
+        const zoom = Math.max(projectMap.getZoom(), 13);
+        if (reduceMotion.matches) projectMap.setView(location.coordinates, zoom);
+        else projectMap.flyTo(location.coordinates, zoom, { duration: 0.75 });
+        marker.openPopup();
+      });
     });
   }
+}
+
+function updateLocationScrollButtons() {
+  if (!locationRail || !previousLocationButton || !nextLocationButton) return;
+  const maxScroll = locationRail.scrollWidth - locationRail.clientWidth;
+  previousLocationButton.disabled = locationRail.scrollLeft <= 4;
+  nextLocationButton.disabled = maxScroll <= 1 || locationRail.scrollLeft >= maxScroll - 4;
+}
+if (locationRail && previousLocationButton && nextLocationButton) {
+  locationRail.addEventListener('scroll', updateLocationScrollButtons, { passive: true });
+  addEventListener('resize', updateLocationScrollButtons, { passive: true });
+  function scrollLocationCards(direction) {
+    const firstCard = locationCards[0];
+    if (!firstCard) return;
+    const gap = parseFloat(getComputedStyle(locationRail).columnGap) || 0;
+    locationRail.scrollBy({
+      left: direction * (firstCard.offsetWidth + gap),
+      behavior: reduceMotion.matches ? 'auto' : 'smooth'
+    });
+  }
+  previousLocationButton.addEventListener('click', () => scrollLocationCards(-1));
+  nextLocationButton.addEventListener('click', () => scrollLocationCards(1));
+  requestAnimationFrame(updateLocationScrollButtons);
 }
 
 // Hero slider

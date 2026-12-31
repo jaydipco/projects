@@ -495,12 +495,10 @@
       </section>
 
       <section class="section dark" id="why">
-        <div class="wrap">
-          <div class="head reveal">
-            <div>
-              <p class="label rule">Why Citi Homes</p>
-              <h2>The <span class="highlight">Care</span> Behind Every Build</h2>
-            </div>
+        <div class="wrap why-layout">
+          <div class="why-intro reveal">
+            <p class="label rule">Why Citi Homes</p>
+            <h2>The <span class="highlight">Care</span> Behind Every Build</h2>
             <p>
               From the first conversation to final handover, we are committed to
               quality, transparency and personal service.
@@ -513,12 +511,14 @@
                 <path d="M4 21c1-9 15-9 16 0" />
               </svg>
               <h3>Personalised Service</h3>
+              <p>Clear communication from the first conversation to handover.</p>
             </li>
             <li>
               <svg viewBox="0 0 24 24">
                 <path d="M3 21L15 3l6 4L9 21H3zM13 6l6 4" />
               </svg>
               <h3>Innovative Design</h3>
+              <p>Considered layouts shaped around your site and project goals.</p>
             </li>
             <li>
               <svg viewBox="0 0 24 24">
@@ -526,6 +526,7 @@
                 <path d="M15 15l6 6" />
               </svg>
               <h3>Attention to Detail</h3>
+              <p>Careful coordination and considered decisions at every stage.</p>
             </li>
             <li>
               <svg viewBox="0 0 24 24">
@@ -533,18 +534,21 @@
                 <path d="M12 6v6l4 3" />
               </svg>
               <h3>On-Time Delivery</h3>
+              <p>A structured process keeps milestones clear and work moving.</p>
             </li>
             <li>
               <svg viewBox="0 0 24 24">
                 <path d="M3 11l9-8 9 8M5 10v11h14V10M9 15l2 2 4-5" />
               </svg>
               <h3>Quality Workmanship</h3>
+              <p>Quality construction and finishes, delivered with care.</p>
             </li>
             <li>
               <svg viewBox="0 0 24 24">
                 <path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5" />
               </svg>
               <h3>Detailed Quotations</h3>
+              <p>Clear project scope and costs to support confident decisions.</p>
             </li>
           </ul>
         </div>
@@ -662,22 +666,75 @@
               </h2>
             </div>
             <p>
-              Drag to explore, zoom in or out, and select a pin for project
-              location details.
+              Drag or zoom the map, or choose a location card to see it on the
+              map. Swipe or use the arrows to explore locations.
             </p>
           </div>
-          <div
-            id="projectMap"
-            class="location-map reveal"
-            role="region"
-            aria-label="Interactive map of Citi Homes project locations"
-          ></div>
-          <ol class="location-legend reveal" aria-label="Highlighted project locations">
-            <li><span>Northbridge</span><small>Perth, WA</small></li>
-            <li><span>Fortitude Valley</span><small>Brisbane, QLD</small></li>
-            <li><span>Surry Hills</span><small>Sydney, NSW</small></li>
-            <li><span>Fitzroy</span><small>Melbourne, VIC</small></li>
-          </ol>
+          <div class="location-map-shell reveal">
+            <div
+              id="projectMap"
+              class="location-map"
+              role="region"
+              aria-label="Interactive map of Citi Homes project locations"
+            ></div>
+            <div class="location-carousel" role="group" aria-label="Project locations">
+              <button
+                class="location-scroll location-scroll-prev"
+                type="button"
+                aria-label="Show previous locations"
+                disabled
+              >
+                <span aria-hidden="true">&#8592;</span>
+              </button>
+              <div
+                class="location-rail"
+                id="locationRail"
+                role="group"
+                aria-label="Select a project location"
+                tabindex="0"
+              >
+                <button class="location-card" type="button" data-location-index="0" aria-pressed="false">
+                  <span class="location-number">01</span>
+                  <span class="location-card-copy">
+                    <strong>Northbridge</strong>
+                    <small>Perth, WA</small>
+                  </span>
+                  <span class="location-card-arrow" aria-hidden="true">&#8599;</span>
+                </button>
+                <button class="location-card" type="button" data-location-index="1" aria-pressed="false">
+                  <span class="location-number">02</span>
+                  <span class="location-card-copy">
+                    <strong>Fortitude Valley</strong>
+                    <small>Brisbane, QLD</small>
+                  </span>
+                  <span class="location-card-arrow" aria-hidden="true">&#8599;</span>
+                </button>
+                <button class="location-card" type="button" data-location-index="2" aria-pressed="false">
+                  <span class="location-number">03</span>
+                  <span class="location-card-copy">
+                    <strong>Surry Hills</strong>
+                    <small>Sydney, NSW</small>
+                  </span>
+                  <span class="location-card-arrow" aria-hidden="true">&#8599;</span>
+                </button>
+                <button class="location-card" type="button" data-location-index="3" aria-pressed="false">
+                  <span class="location-number">04</span>
+                  <span class="location-card-copy">
+                    <strong>Fitzroy</strong>
+                    <small>Melbourne, VIC</small>
+                  </span>
+                  <span class="location-card-arrow" aria-hidden="true">&#8599;</span>
+                </button>
+              </div>
+              <button
+                class="location-scroll location-scroll-next"
+                type="button"
+                aria-label="Show more locations"
+              >
+                <span aria-hidden="true">&#8594;</span>
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -733,7 +790,9 @@
           </div>
         </div>
       </section>
+    </main>
 
+    <div class="footer-reveal">
       <section class="cta" id="contact">
         <div class="wrap reveal">
           <h2>Let’s Bring Your <span class="highlight">Vision to Life</span></h2>
@@ -747,7 +806,6 @@
           </div>
         </div>
       </section>
-    </main>
 
     <footer class="footer">
       <div class="wrap footer-grid">
@@ -794,6 +852,7 @@
         <img class="footer-wordmark" src="images/white-logo.png" alt="" />
       </div>
     </footer>
+    </div>
 
     <dialog id="modal" aria-labelledby="formTitle">
       <button class="close" aria-label="Close enquiry form">&times;</button>
