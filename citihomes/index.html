@@ -27,10 +27,7 @@
     <header class="header" id="header">
       <div class="wrap bar">
         <a class="logo" href="#top"
-          ><img
-            src="images/logo.png"
-            alt="Citi Homes Vic"
-            data-logo
+          ><img src="images/logo.png" alt="Citi Homes Vic" data-logo
         /></a>
         <button
           class="burger"
@@ -43,10 +40,18 @@
         <nav id="nav" class="nav" aria-label="Main">
           <a href="#about">About Us</a>
           <div class="nav-dropdown">
-            <button class="nav-dropdown-toggle" aria-expanded="false" aria-controls="services-submenu">
+            <button
+              class="nav-dropdown-toggle"
+              aria-expanded="false"
+              aria-controls="services-submenu"
+            >
               Our Services <i aria-hidden="true"></i>
             </button>
-            <div class="nav-dropdown-menu" id="services-submenu" aria-label="Our Services">
+            <div
+              class="nav-dropdown-menu"
+              id="services-submenu"
+              aria-label="Our Services"
+            >
               <a href="#custom">Custom Build</a>
               <a href="#commercial">Commercial</a>
               <a href="#ndis">NDIS</a>
@@ -55,18 +60,38 @@
           </div>
           <a href="#projects">Our Projects</a>
           <div class="nav-dropdown">
-            <button class="nav-dropdown-toggle" aria-expanded="false" aria-controls="build-submenu">
+            <button
+              class="nav-dropdown-toggle"
+              aria-expanded="false"
+              aria-controls="build-submenu"
+            >
               Build With Us <i aria-hidden="true"></i>
             </button>
-            <div class="nav-dropdown-menu" id="build-submenu" aria-label="Build With Us">
+            <div
+              class="nav-dropdown-menu"
+              id="build-submenu"
+              aria-label="Build With Us"
+            >
               <a href="#process">Our Process</a>
               <a href="https://citihomesvic.com.au/inclusion/">Inclusions</a>
             </div>
           </div>
           <a href="resources.html">Resources</a>
           <a class="phone" href="tel:+61397494950">
-            <svg aria-hidden="true" viewBox="0 0 24 24" height="16" width="16" fill="#122637">
-              <path d="M4.5 3.75h3l1.5 4.5-1.875 1.125a14.25 14.25 0 0 0 7.5 7.5l1.125-1.875 4.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5A15 15 0 0 1 3 5.25a1.5 1.5 0 0 1 1.5-1.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              height="16"
+              width="16"
+              fill="#122637"
+            >
+              <path
+                d="M4.5 3.75h3l1.5 4.5-1.875 1.125a14.25 14.25 0 0 0 7.5 7.5l1.125-1.875 4.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5A15 15 0 0 1 3 5.25a1.5 1.5 0 0 1 1.5-1.5Z"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
             </svg>
             03 9749 4950
           </a>
@@ -106,7 +131,8 @@
               ><img
                 src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500&q=80"
                 alt=""
-            /></span> for life, <br><span class="highlight">with care.</span>
+            /></span>
+            for life, <br /><span class="highlight">with care.</span>
             <span class="hero-image-pill"
               ><img
                 src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=500&q=80"
@@ -123,7 +149,9 @@
                 with clear communication from first conversation to handover.
               </p>
               <div class="actions">
-                <button class="btn gold" data-enquire>Start a conversation</button>
+                <button class="btn gold" data-enquire>
+                  Start a conversation
+                </button>
                 <a class="btn line" href="#services">See our builds</a>
               </div>
             </div>
@@ -142,7 +170,10 @@
         <div class="wrap split reveal">
           <div>
             <p class="label rule">About Citi Homes</p>
-            <h2>Building <span class="highlight">Spaces.</span> Building Relationships.</h2>
+            <h2>
+              Building <span class="highlight">Spaces.</span> Building
+              Relationships.
+            </h2>
           </div>
           <div>
             <p class="lead">
@@ -156,7 +187,10 @@
             >
           </div>
         </div>
-        <dl class="wrap about-stats reveal" aria-label="Citi Homes Vic in numbers">
+        <dl
+          class="wrap about-stats reveal"
+          aria-label="Citi Homes Vic in numbers"
+        >
           <div>
             <dt>212</dt>
             <dd>Homes built and renovated since 2008</dd>
@@ -256,44 +290,73 @@
               <p class="label rule">Quick enquiry</p>
               <h2 id="quickEnquiryTitle">Tell us what you need.</h2>
               <p class="quick-enquiry-description">
-                Share a few details about your project and our team will help you
-                take the next step.
+                Share a few details about your project and our team will help
+                you take the next step.
               </p>
               <fieldset class="quick-enquiry-type">
-                <legend class="sr-only">I am a</legend>
-                <label>
-                  <input name="audience" type="radio" value="buyer-or-investor" checked />
-                  <span>Buyer or investor</span>
-                </label>
-                <label>
-                  <input name="audience" type="radio" value="sales-agent" />
-                  <span>Sales agent</span>
-                </label>
+                <!-- <legend class="sr-only">I am a</legend> -->
+                <div class="sr-only">I am a</div>
+                <div>
+                  <label>
+                    <input
+                      name="audience"
+                      type="radio"
+                      value="buyer-or-investor"
+                      checked
+                    />
+                    <span>Buyer or investor</span>
+                  </label>
+                  <label>
+                    <input name="audience" type="radio" value="sales-agent" />
+                    <span>Sales agent</span>
+                  </label>
+                </div>
               </fieldset>
             </div>
             <form class="quick-enquiry-form" id="quickEnquiryForm">
               <div class="quick-enquiry-fields">
                 <label class="quick-enquiry-field">
-                  <input name="name" autocomplete="name" placeholder="Your name *" required />
+                  <input
+                    name="name"
+                    autocomplete="name"
+                    placeholder="Your name *"
+                    required
+                  />
                 </label>
                 <label class="quick-enquiry-field">
-                  <input name="email" type="email" autocomplete="email" placeholder="Email *" required />
+                  <input
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="Email *"
+                    required
+                  />
                 </label>
                 <label class="quick-enquiry-field">
-                  <input name="phone" type="tel" autocomplete="tel" placeholder="Phone number" />
+                  <input
+                    name="phone"
+                    type="tel"
+                    autocomplete="tel"
+                    placeholder="Phone number"
+                  />
                 </label>
                 <label class="quick-enquiry-field">
                   <input name="message" placeholder="Project details" />
                 </label>
-                <button class="quick-enquiry-submit" type="submit">
-                  Send enquiry <span aria-hidden="true">↗</span>
-                </button>
               </div>
+              <button class="quick-enquiry-submit" type="submit">
+                Send enquiry <span aria-hidden="true">↗</span>
+              </button>
               <p class="quick-enquiry-note">
                 Demo form only. Nothing is sent or stored. Call
                 <a href="tel:+61397494950">03 9749 4950</a> to enquire.
               </p>
-              <p class="quick-enquiry-status" id="quickEnquiryStatus" role="status" aria-live="polite"></p>
+              <p
+                class="quick-enquiry-status"
+                id="quickEnquiryStatus"
+                role="status"
+                aria-live="polite"
+              ></p>
             </form>
           </div>
           <div class="quick-enquiry-visual" aria-hidden="true">
@@ -307,48 +370,91 @@
           <div class="head reveal">
             <div>
               <p class="label rule">Building Options</p>
-              <h2>Find the Right <span class="highlight">Way to Build</span></h2>
+              <h2>
+                Find the Right <span class="highlight">Way to Build</span>
+              </h2>
             </div>
-            <p>Explore flexible home and shared-living options from Citi Homes Vic.</p>
+            <p>
+              Explore flexible home and shared-living options from Citi Homes
+              Vic.
+            </p>
           </div>
           <div class="building-grid">
-            <article class="building-option building-option-featured reveal" id="house-and-land">
-              <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&q=80" alt="Modern detached home surrounded by landscaping" loading="lazy" />
+            <article
+              class="building-option building-option-featured reveal"
+              id="house-and-land"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&q=80"
+                alt="Modern detached home surrounded by landscaping"
+                loading="lazy"
+              />
               <div class="building-option-copy">
                 <h3>House and Land</h3>
-                <p>Bring a considered home design and a suitable site together in one clear building journey.</p>
+                <p>
+                  Bring a considered home design and a suitable site together in
+                  one clear building journey.
+                </p>
                 <a class="more" href="#contact">Explore this option</a>
               </div>
             </article>
             <article class="building-option reveal" id="detached-townhomes">
-              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80" alt="Contemporary townhome exterior" loading="lazy" />
+              <img
+                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80"
+                alt="Contemporary townhome exterior"
+                loading="lazy"
+              />
               <div class="building-option-copy">
                 <h3>Detached Townhomes</h3>
-                <p>Modern, independently planned townhomes with considered layouts and a sense of home.</p>
+                <p>
+                  Modern, independently planned townhomes with considered
+                  layouts and a sense of home.
+                </p>
                 <a class="more" href="#contact">Explore this option</a>
               </div>
             </article>
             <article class="building-option reveal" id="dual-key">
-              <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&q=80" alt="Contemporary home with generous outdoor living" loading="lazy" />
+              <img
+                src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&q=80"
+                alt="Contemporary home with generous outdoor living"
+                loading="lazy"
+              />
               <div class="building-option-copy">
                 <h3>Dual Key</h3>
-                <p>Two self-contained living spaces designed within one home for flexible living.</p>
+                <p>
+                  Two self-contained living spaces designed within one home for
+                  flexible living.
+                </p>
                 <a class="more" href="#contact">Explore this option</a>
               </div>
             </article>
             <article class="building-option reveal" id="rooming-houses">
-              <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80" alt="Modern residential home with multiple living areas" loading="lazy" />
+              <img
+                src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80"
+                alt="Modern residential home with multiple living areas"
+                loading="lazy"
+              />
               <div class="building-option-copy">
                 <h3>Rooming Houses</h3>
-                <p>Purpose-designed shared accommodation with private rooms and welcoming common areas.</p>
+                <p>
+                  Purpose-designed shared accommodation with private rooms and
+                  welcoming common areas.
+                </p>
                 <a class="more" href="#contact">Explore this option</a>
               </div>
             </article>
             <article class="building-option reveal" id="co-living">
-              <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=80" alt="Warm shared contemporary living area" loading="lazy" />
+              <img
+                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&q=80"
+                alt="Warm shared contemporary living area"
+                loading="lazy"
+              />
               <div class="building-option-copy">
                 <h3>Co-living</h3>
-                <p>Thoughtful shared homes that balance private spaces with comfortable communal areas.</p>
+                <p>
+                  Thoughtful shared homes that balance private spaces with
+                  comfortable communal areas.
+                </p>
                 <a class="more" href="#contact">Explore this option</a>
               </div>
             </article>
@@ -472,14 +578,18 @@
                 <path d="M4 21c1-9 15-9 16 0" />
               </svg>
               <h3>Personalised Service</h3>
-              <p>Clear communication from the first conversation to handover.</p>
+              <p>
+                Clear communication from the first conversation to handover.
+              </p>
             </li>
             <li>
               <svg viewBox="0 0 24 24">
                 <path d="M3 21L15 3l6 4L9 21H3zM13 6l6 4" />
               </svg>
               <h3>Innovative Design</h3>
-              <p>Considered layouts shaped around your site and project goals.</p>
+              <p>
+                Considered layouts shaped around your site and project goals.
+              </p>
             </li>
             <li>
               <svg viewBox="0 0 24 24">
@@ -487,7 +597,9 @@
                 <path d="M15 15l6 6" />
               </svg>
               <h3>Attention to Detail</h3>
-              <p>Careful coordination and considered decisions at every stage.</p>
+              <p>
+                Careful coordination and considered decisions at every stage.
+              </p>
             </li>
             <li>
               <svg viewBox="0 0 24 24">
@@ -495,7 +607,9 @@
                 <path d="M12 6v6l4 3" />
               </svg>
               <h3>On-Time Delivery</h3>
-              <p>A structured process keeps milestones clear and work moving.</p>
+              <p>
+                A structured process keeps milestones clear and work moving.
+              </p>
             </li>
             <li>
               <svg viewBox="0 0 24 24">
@@ -509,7 +623,9 @@
                 <path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5" />
               </svg>
               <h3>Detailed Quotations</h3>
-              <p>Clear project scope and costs to support confident decisions.</p>
+              <p>
+                Clear project scope and costs to support confident decisions.
+              </p>
             </li>
           </ul>
         </div>
@@ -521,7 +637,9 @@
             <div class="head reveal">
               <div>
                 <p class="label rule">Build With Us</p>
-                <h2>From <span class="highlight">Vision</span> to Completion</h2>
+                <h2>
+                  From <span class="highlight">Vision</span> to Completion
+                </h2>
               </div>
               <a class="btn navy" href="https://citihomesvic.com.au/process/"
                 >Explore Our Process</a
@@ -572,7 +690,10 @@
         />
         <div class="reveal">
           <p class="label rule">NDIS / SDA</p>
-          <h2>Inclusive Homes, <span class="highlight">Thoughtfully Designed</span></h2>
+          <h2>
+            Inclusive Homes,
+            <span class="highlight">Thoughtfully Designed</span>
+          </h2>
           <p>
             Our NDIS building approach focuses on accessible living spaces with
             thoughtful design, adaptable features and everyday comfort.
@@ -588,7 +709,9 @@
           <div class="head reveal">
             <div>
               <p class="label rule">Our Values</p>
-              <h2>Built on <span class="highlight">Strong Foundations</span></h2>
+              <h2>
+                Built on <span class="highlight">Strong Foundations</span>
+              </h2>
             </div>
           </div>
           <div class="values reveal">
@@ -638,7 +761,11 @@
               role="region"
               aria-label="Interactive map of Citi Homes project locations"
             ></div>
-            <div class="location-carousel" role="group" aria-label="Project locations">
+            <div
+              class="location-carousel"
+              role="group"
+              aria-label="Project locations"
+            >
               <div
                 class="location-rail"
                 id="locationRail"
@@ -646,36 +773,72 @@
                 aria-label="Select a project location"
                 tabindex="0"
               >
-                <button class="location-card" type="button" data-location-index="0" aria-pressed="false">
+                <button
+                  class="location-card"
+                  type="button"
+                  data-location-index="0"
+                  aria-pressed="false"
+                >
                   <span class="location-card-thumb">
-                    <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=160&q=75" alt="" loading="lazy" />
+                    <img
+                      src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=160&q=75"
+                      alt=""
+                      loading="lazy"
+                    />
                   </span>
                   <span class="location-card-copy">
                     <strong>Northbridge</strong>
                     <small>Perth, WA</small>
                   </span>
                 </button>
-                <button class="location-card" type="button" data-location-index="1" aria-pressed="false">
+                <button
+                  class="location-card"
+                  type="button"
+                  data-location-index="1"
+                  aria-pressed="false"
+                >
                   <span class="location-card-thumb">
-                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=160&q=75" alt="" loading="lazy" />
+                    <img
+                      src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=160&q=75"
+                      alt=""
+                      loading="lazy"
+                    />
                   </span>
                   <span class="location-card-copy">
                     <strong>Fortitude Valley</strong>
                     <small>Brisbane, QLD</small>
                   </span>
                 </button>
-                <button class="location-card" type="button" data-location-index="2" aria-pressed="false">
+                <button
+                  class="location-card"
+                  type="button"
+                  data-location-index="2"
+                  aria-pressed="false"
+                >
                   <span class="location-card-thumb">
-                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=160&q=75" alt="" loading="lazy" />
+                    <img
+                      src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=160&q=75"
+                      alt=""
+                      loading="lazy"
+                    />
                   </span>
                   <span class="location-card-copy">
                     <strong>Surry Hills</strong>
                     <small>Sydney, NSW</small>
                   </span>
                 </button>
-                <button class="location-card" type="button" data-location-index="3" aria-pressed="false">
+                <button
+                  class="location-card"
+                  type="button"
+                  data-location-index="3"
+                  aria-pressed="false"
+                >
                   <span class="location-card-thumb">
-                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=160&q=75" alt="" loading="lazy" />
+                    <img
+                      src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=160&q=75"
+                      alt=""
+                      loading="lazy"
+                    />
                   </span>
                   <span class="location-card-copy">
                     <strong>Fitzroy</strong>
@@ -714,7 +877,9 @@
                 </p>
               </details>
               <details>
-                <summary>What are the main stages of the building process?</summary>
+                <summary>
+                  What are the main stages of the building process?
+                </summary>
                 <p>
                   The process includes an initial consultation, design and
                   tender, planning and construction, then inspection and
@@ -745,7 +910,9 @@
     <div class="footer-reveal">
       <section class="cta" id="contact">
         <div class="wrap reveal">
-          <h2>Let’s Bring Your <span class="highlight">Vision to Life</span></h2>
+          <h2>
+            Let’s Bring Your <span class="highlight">Vision to Life</span>
+          </h2>
           <p>
             Planning a custom home, commercial project or accessible living
             space? Talk to the Citi Homes team about your next build.
@@ -757,51 +924,56 @@
         </div>
       </section>
 
-    <footer class="footer">
-      <div class="wrap footer-grid">
-        <div class="footer-brand">
-          <a class="logo footer-logo" href="#top"
-            ><img
-              src="https://citihomesvic.com.au/wp-content/uploads/2024/03/logo-2.png"
-              alt="Citi Homes Vic"
-              data-logo
-          /></a>
-          <p>
-            Thoughtful homes, built with care. Custom residential, commercial
-            and accessible builds across Victoria.
-          </p>
+      <footer class="footer">
+        <div class="wrap footer-grid">
+          <div class="footer-brand">
+            <a class="logo footer-logo" href="#top"
+              ><img
+                src="https://citihomesvic.com.au/wp-content/uploads/2024/03/logo-2.png"
+                alt="Citi Homes Vic"
+                data-logo
+            /></a>
+            <p>
+              Thoughtful homes, built with care. Custom residential, commercial
+              and accessible builds across Victoria.
+            </p>
+          </div>
+          <nav class="footer-column" aria-label="Explore">
+            <h2>Explore</h2>
+            <a href="#about">About Us</a>
+            <a href="#services">Our Services</a>
+            <a href="#projects">Our Projects</a>
+            <a href="resources.html">Resources</a>
+          </nav>
+          <nav class="footer-column" aria-label="Build With Us">
+            <h2>Build With Us</h2>
+            <a href="#custom">Custom Build</a>
+            <a href="#commercial">Commercial</a>
+            <a href="#ndis">NDIS</a>
+            <a href="#building-options">Building Options</a>
+            <a href="#process">Our Process</a>
+            <a href="https://citihomesvic.com.au/inclusion/">Inclusions</a>
+          </nav>
+          <div class="footer-column">
+            <h2>Contact</h2>
+            <a href="https://citihomesvic.com.au/">Citi Homes Vic</a>
+            <a href="mailto:admin@citihomesvic.com.au"
+              >admin@citihomesvic.com.au</a
+            >
+            <a href="tel:+61397494950">03 9749 4950</a>
+          </div>
         </div>
-        <nav class="footer-column" aria-label="Explore">
-          <h2>Explore</h2>
-          <a href="#about">About Us</a>
-          <a href="#services">Our Services</a>
-          <a href="#projects">Our Projects</a>
-          <a href="resources.html">Resources</a>
-        </nav>
-        <nav class="footer-column" aria-label="Build With Us">
-          <h2>Build With Us</h2>
-          <a href="#custom">Custom Build</a>
-          <a href="#commercial">Commercial</a>
-          <a href="#ndis">NDIS</a>
-          <a href="#building-options">Building Options</a>
-          <a href="#process">Our Process</a>
-          <a href="https://citihomesvic.com.au/inclusion/">Inclusions</a>
-        </nav>
-        <div class="footer-column">
-          <h2>Contact</h2>
-          <a href="https://citihomesvic.com.au/">Citi Homes Vic</a>
-          <a href="mailto:admin@citihomesvic.com.au">admin@citihomesvic.com.au</a>
-          <a href="tel:+61397494950">03 9749 4950</a>
+        <div class="wrap legal">
+          <span
+            >&copy; <span id="year">2026</span> Citi Homes Vic. All rights
+            reserved.</span
+          >
+          <a href="#top">Back to top &#8593;</a>
         </div>
-      </div>
-      <div class="wrap legal">
-        <span>&copy; <span id="year">2026</span> Citi Homes Vic. All rights reserved.</span>
-        <a href="#top">Back to top &#8593;</a>
-      </div>
-      <div class="footer-wordmark-wrap" aria-hidden="true">
-        <img class="footer-wordmark" src="images/white-logo.png" alt="" />
-      </div>
-    </footer>
+        <div class="footer-wordmark-wrap" aria-hidden="true">
+          <img class="footer-wordmark" src="images/white-logo.png" alt="" />
+        </div>
+      </footer>
     </div>
 
     <dialog id="modal" aria-labelledby="formTitle">
