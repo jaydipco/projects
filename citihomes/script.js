@@ -1,29 +1,30 @@
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const header = $('#header'), hero = $('.hero'), nav = $('#nav'), burger = $('.burger'), dropdowns = $$('.drop');
+const header = $('#header'), hero = $('.hero'), nav = $('#nav'), burger = $('.burger');
+const navDropdowns = $$('.nav-dropdown');
 const processSection = $('#process');
 const processSteps = processSection ? $$('.timeline li', processSection) : [];
 const processPin = matchMedia('(min-width: 1151px) and (prefers-reduced-motion: no-preference)');
 
+function closeNavDropdowns(except = null) {
+  navDropdowns.forEach(dropdown => {
+    const open = dropdown === except;
+    dropdown.classList.toggle('open', open);
+    $('.nav-dropdown-toggle', dropdown).setAttribute('aria-expanded', String(open));
+  });
+}
 function setMenu(open) {
   nav.classList.toggle('open', open);
   burger.setAttribute('aria-expanded', open);
   burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-  closeDropdowns();
-}
-function closeDropdowns(except = null) {
-  dropdowns.forEach(drop => {
-    const open = drop === except;
-    drop.classList.toggle('open', open);
-    $('.nav-toggle', drop).setAttribute('aria-expanded', String(open));
-  });
+  closeNavDropdowns();
 }
 if (burger && nav) {
   burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 }
-dropdowns.forEach(drop => {
-  $('.nav-toggle', drop).addEventListener('click', () => {
-    closeDropdowns(drop.classList.contains('open') ? null : drop);
+navDropdowns.forEach(dropdown => {
+  $('.nav-dropdown-toggle', dropdown).addEventListener('click', () => {
+    closeNavDropdowns(dropdown.classList.contains('open') ? null : dropdown);
   });
 });
 if (nav) {
@@ -34,15 +35,15 @@ if (nav) {
   });
 }
 document.addEventListener('click', e => {
-  if (!e.target.closest('.drop')) closeDropdowns();
+  if (!e.target.closest('.nav-dropdown')) closeNavDropdowns();
   if (header && !header.contains(e.target) && nav && burger) setMenu(false);
 });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  const openDropdown = dropdowns.find(drop => drop.classList.contains('open'));
+  const openDropdown = navDropdowns.find(dropdown => dropdown.classList.contains('open'));
   if (openDropdown) {
-    closeDropdowns();
-    $('.nav-toggle', openDropdown).focus();
+    closeNavDropdowns();
+    $('.nav-dropdown-toggle', openDropdown).focus();
   } else if (nav && nav.classList.contains('open')) {
     setMenu(false);
     if (burger) burger.focus();
@@ -51,6 +52,29 @@ document.addEventListener('keydown', e => {
 
 let lastScrollY = window.scrollY;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.matches) {
+  $$('.hero-image-pill').forEach(pill => {
+    const image = $('img', pill);
+    pill.addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch') return;
+      const bounds = pill.getBoundingClientRect();
+      const offsetX = event.clientX - bounds.left - bounds.width / 2;
+      const offsetY = event.clientY - bounds.top - bounds.height / 2;
+      const x = offsetX / (bounds.width / 2);
+      const y = offsetY / (bounds.height / 2);
+      const moveX = Math.sign(x) * Math.min(Math.abs(x) * 10, (bounds.width / 2 - Math.abs(offsetX)) * 0.4);
+      const moveY = Math.sign(y) * Math.min(Math.abs(y) * 5, (bounds.height / 2 - Math.abs(offsetY)) * 0.4);
+      image.style.setProperty('--image-x', `${moveX}px`);
+      image.style.setProperty('--image-y', `${moveY}px`);
+      image.style.setProperty('--image-scale', `${1.14 + Math.max(Math.abs(x), Math.abs(y)) * 0.04}`);
+    });
+    pill.addEventListener('pointerleave', () => {
+      image.style.removeProperty('--image-x');
+      image.style.removeProperty('--image-y');
+      image.style.removeProperty('--image-scale');
+    });
+  });
+}
 function updateHeroParallax() {
   if (!hero || reduceMotion.matches) return;
   const progress = Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / hero.offsetHeight));
@@ -105,10 +129,7 @@ addEventListener('resize', updateProcessProgress, { passive: true });
 processPin.addEventListener('change', updateProcessProgress);
 
 const projectMapElement = $('#projectMap');
-const locationRail = $('#locationRail');
 const locationCards = $$('.location-card');
-const previousLocationButton = $('.location-scroll-prev');
-const nextLocationButton = $('.location-scroll-next');
 if (projectMapElement) {
   if (!window.L) {
     console.error('Leaflet did not load; the project map is unavailable.');
@@ -138,12 +159,17 @@ if (projectMapElement) {
     const projectMarkers = [];
     projectLocations.forEach((location, index) => {
       const label = `${location.name}, ${location.city}, ${location.state}`;
+      const thumbnail = locationCards[index]?.querySelector('.location-card-thumb img');
+      if (!thumbnail) {
+        console.error(`Project location ${index + 1} is missing its house thumbnail.`);
+        return;
+      }
       const icon = L.divIcon({
         className: 'project-map-marker',
-        html: `<span class="project-map-marker-inner"><span>${index + 1}</span></span>`,
-        iconSize: [36, 36],
-        iconAnchor: [18, 36],
-        popupAnchor: [0, -34]
+        html: `<span class="project-map-marker-inner"><img src="${thumbnail.src}" alt=""></span>`,
+        iconSize: [48, 56],
+        iconAnchor: [24, 54],
+        popupAnchor: [0, -46]
       });
       const marker = L.marker(location.coordinates, {
         title: label,
@@ -156,7 +182,7 @@ if (projectMapElement) {
           card.setAttribute('aria-pressed', String(cardIndex === index));
         });
       });
-      projectMarkers.push(marker);
+      projectMarkers[index] = marker;
     });
     locationCards.forEach(card => {
       card.addEventListener('click', () => {
@@ -177,29 +203,6 @@ if (projectMapElement) {
       });
     });
   }
-}
-
-function updateLocationScrollButtons() {
-  if (!locationRail || !previousLocationButton || !nextLocationButton) return;
-  const maxScroll = locationRail.scrollWidth - locationRail.clientWidth;
-  previousLocationButton.disabled = locationRail.scrollLeft <= 4;
-  nextLocationButton.disabled = maxScroll <= 1 || locationRail.scrollLeft >= maxScroll - 4;
-}
-if (locationRail && previousLocationButton && nextLocationButton) {
-  locationRail.addEventListener('scroll', updateLocationScrollButtons, { passive: true });
-  addEventListener('resize', updateLocationScrollButtons, { passive: true });
-  function scrollLocationCards(direction) {
-    const firstCard = locationCards[0];
-    if (!firstCard) return;
-    const gap = parseFloat(getComputedStyle(locationRail).columnGap) || 0;
-    locationRail.scrollBy({
-      left: direction * (firstCard.offsetWidth + gap),
-      behavior: reduceMotion.matches ? 'auto' : 'smooth'
-    });
-  }
-  previousLocationButton.addEventListener('click', () => scrollLocationCards(-1));
-  nextLocationButton.addEventListener('click', () => scrollLocationCards(1));
-  requestAnimationFrame(updateLocationScrollButtons);
 }
 
 // Hero slider
