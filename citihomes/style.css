@@ -397,7 +397,7 @@ a.phone {
 
 .hero {
   position: relative;
-  min-height: 122svh;
+  min-height: 130svh;
   height: auto;
   overflow: hidden;
   padding-top: clamp(132px, 18vh, 178px);
