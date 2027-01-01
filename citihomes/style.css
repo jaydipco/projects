@@ -382,7 +382,7 @@ a.phone {
   place-items: center;
   border: 1px solid currentColor;
   border-radius: 50%;
-  font-size: 18px;
+  font-size: 14px;
   line-height: 1;
   transition:
     background 0.2s,
@@ -1911,10 +1911,35 @@ label small {
   form {
     grid-template-columns: 1fr;
   }
+
+  .footer{
+    padding-top: 40px;
+  }
+
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 24px;
+    /* row-gap: 24px; */
   }
+
+  .footer-logo img{
+    height: 52px;
+  }
+
+  .footer-brand .logo{ 
+    display: flex;
+    justify-content: center;
+  }
+
+  .footer-brand > p{
+    text-align: center;
+    width: 100%;
+    max-width: fit-content;
+  }
+
+  .header .nav-menu{
+    width: 100% !important;
+  }
+
   .footer-brand {
     grid-column: 1 / -1;
     padding: 0 0 18px;
@@ -1932,7 +1957,7 @@ label small {
     grid-column: 1 / -1;
   }
   .footer-wordmark-wrap {
-    margin-top: 54px;
+    /* margin-top: 54px; */
     height: 20vh;
   }
   .footer-wordmark {
@@ -2041,6 +2066,23 @@ label small {
     width: 48px;
     height: 48px;
   }
+
+  #why .benefits p{
+    margin-top: 0;
+  }
+
+  .timeline p{
+    margin-top: 6px;
+  }
+
+  .timeline{
+    margin-bottom: 0;
+  }
+
+  .feature > div{
+    padding-left: 15px;
+    padding-right: 15px;
+  }
 }
 @media (max-width: 430px) {
   :root {
@@ -2097,6 +2139,7 @@ label small {
   }
   .faq-list details p {
     padding-right: 24px;
+    font-size: 14px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
