@@ -111,7 +111,7 @@ h3 {
 }
 .label,
 .hero-meta {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
 
   line-height: 1.5;
@@ -147,6 +147,22 @@ h3 {
     transform 0.3s ease,
     background 0.25s ease,
     box-shadow 0.25s ease;
+}
+.header:not(.stuck) {
+  color: var(--white);
+}
+.header:not(.stuck) .bar {
+  border-bottom-color: rgba(255, 255, 255, 0.22);
+}
+.header:not(.stuck) .nav {
+  color: var(--white);
+}
+/* .header:not(.stuck) .logo img {
+  filter: brightness(0) invert(1);
+} */
+.header:not(.stuck) .phone svg,
+.header:not(.stuck) .burger span {
+  fill: var(--white);
 }
 .header.hidden {
   transform: translateY(-100%);
@@ -386,8 +402,8 @@ a.phone {
   overflow: hidden;
   padding-top: clamp(132px, 18vh, 178px);
   padding-bottom: clamp(300px, 42vh, 430px);
-  color: var(--navy);
-  background: var(--warm);
+  color: var(--white);
+  background: var(--navy);
 }
 .slides,
 .slide {
@@ -429,7 +445,7 @@ a.phone {
 .hero-meta span {
   width: 28px;
   height: 1px;
-  background: rgba(18, 38, 55, 0.4);
+  background: rgba(255, 255, 255, 0.55);
 }
 .hero h1 {
   font-size: clamp(54px, 8vw, 125px);
@@ -458,6 +474,9 @@ a.phone {
 .highlight {
   color: var(--highlight);
 }
+.hero .highlight {
+  color: var(--gold);
+}
 .hero-bottom {
   display: flex;
   align-items: flex-end;
@@ -480,7 +499,7 @@ a.phone {
 }
 .hero-aside > p {
   margin-bottom: 24px;
-  color: #77736d;
+  color: rgba(255, 255, 255, 0.76);
   font-size: 15px;
   line-height: 1.6;
 }
@@ -492,21 +511,22 @@ a.phone {
   text-transform: uppercase;
 }
 .hero .btn.gold {
-  border-color: var(--navy);
-  background: var(--navy);
-  color: var(--white);
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--navy);
 }
 .hero .btn.gold:hover {
   border-color: var(--highlight);
   background: var(--highlight);
+  color: var(--white);
 }
 .hero .btn.line {
-  border-color: rgba(18, 38, 55, 0.55);
-  color: var(--navy);
+  border-color: rgba(255, 255, 255, 0.65);
+  color: var(--white);
 }
 .hero .btn.line:hover {
-  background: var(--navy);
-  color: var(--white);
+  background: var(--white);
+  color: var(--navy);
 }
 .actions {
   display: flex;
