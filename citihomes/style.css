@@ -1888,6 +1888,7 @@ label small {
   }
   .hero .actions {
     gap: 8px;
+    justify-content: center;
   }
   .hero .btn {
     padding-inline: 16px;
@@ -2067,7 +2068,7 @@ label small {
     margin-bottom: 28px;
   }
   .about-stats dt {
-    font-size: clamp(38px, 11vw, 54px);
+    font-size: 36px;
   }
   .quick-enquiry-card {
     padding: 20px;
