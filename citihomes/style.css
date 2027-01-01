@@ -1854,7 +1854,7 @@ label small {
     font-size: 10px;
   }
   .hero-meta {
-    flex-wrap: wrap;
+    /* flex-wrap: wrap; */
     gap: 8px;
     margin-bottom: 22px;
   }
@@ -1862,16 +1862,19 @@ label small {
     width: 16px;
   }
   .hero h1 {
-    font-size: clamp(40px, 10.5vw, 62px);
+    font-size: 32px;
     letter-spacing: -0.07em;
+    line-height: 50px;
+    text-align: center;
   }
   .hero-image-pill {
     width: 84px;
-    height: 42px;
+    height: 30px;
   }
   .hero-bottom {
     display: block;
     margin-top: 30px;
+    text-align: center;
   }
   .hero-scroll {
     display: inline-block;
@@ -1888,6 +1891,7 @@ label small {
   }
   .hero .btn {
     padding-inline: 16px;
+    font-size: 12px;
   }
   .slides {
     height: clamp(220px, 34svh, 290px);
@@ -1928,6 +1932,7 @@ label small {
   }
   .footer-wordmark-wrap {
     margin-top: 54px;
+    height: 20vh;
   }
   .footer-wordmark {
     max-height: clamp(110px, 26vw, 190px);
@@ -2017,17 +2022,26 @@ label small {
   dialog {
     padding: 56px 20px 24px;
   }
+
+  .timeline b{
+    font-size: 48px;
+  }
+
+  .values h3{
+    font-size: 26px;
+  }
 }
 @media (max-width: 430px) {
   :root {
-    --pad: 48px;
+    --pad: 40px;
     --head: 72px;
   }
   .wrap {
-    width: calc(100% - 36px);
+    width: calc(100% - 25px);
   }
   h2 {
-    font-size: clamp(30px, 8.5vw, 36px);
+    font-size: 28px;
+    line-height: 30px;
   }
   .hero {
     padding-top: calc(var(--head) + 44px);
