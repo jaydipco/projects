@@ -55,7 +55,11 @@
               <a href="#custom">Custom Build</a>
               <a href="#commercial">Commercial</a>
               <a href="#ndis">NDIS</a>
-              <a href="#building-options">Building Options</a>
+              <a href="#house-and-land">House and Land</a>
+              <a href="#detached-townhomes">Detached Townhomes</a>
+              <a href="#dual-key">Dual Key</a>
+              <a href="#rooming-houses">Rooming Houses</a>
+              <a href="#co-living">Co-living</a>
             </div>
           </div>
           <a href="#projects">Our Projects</a>
@@ -122,8 +126,11 @@
         </div>
         <div class="wrap hero-copy">
           <p class="hero-meta">
-            Custom homes and renovations <span></span> Derrimut, VIC
-            <span></span> Since 2008
+            <span class="hero-meta-item">Custom homes and renovations</span>
+            <span class="hero-meta-separator" aria-hidden="true"></span>
+            <span class="hero-meta-item">Derrimut, VIC</span>
+            <span class="hero-meta-separator" aria-hidden="true"></span>
+            <span class="hero-meta-item">Since 2008</span>
           </p>
           <h1>
             Homes built
@@ -192,19 +199,21 @@
           aria-label="Citi Homes Vic in numbers"
         >
           <div>
-            <dt>212</dt>
+            <dt data-counter="212">212</dt>
             <dd>Homes built and renovated since 2008</dd>
           </div>
           <div>
-            <dt>97%</dt>
+            <dt data-counter="97" data-counter-suffix="%">97%</dt>
             <dd>Handed over on or before the agreed date</dd>
           </div>
           <div>
-            <dt>±2%</dt>
+            <dt data-counter="2" data-counter-prefix="±" data-counter-suffix="%">
+              ±2%
+            </dt>
             <dd>Average gap between quote and final bill</dd>
           </div>
           <div>
-            <dt>10 yr</dt>
+            <dt data-counter="10" data-counter-suffix=" yr">10 yr</dt>
             <dd>Structural warranty, transferable on sale</dd>
           </div>
         </dl>
@@ -273,7 +282,7 @@
               <h3>NDIS</h3>
               <p>
                 Inclusive Specialist Disability Accommodation designed for
-                accessibility, comfort and independence.
+                comfort and independence.
               </p>
               <a class="more" href="https://citihomesvic.com.au/ndis/"
                 >Explore NDIS</a
@@ -330,6 +339,18 @@
                     autocomplete="email"
                     placeholder="Email *"
                     required
+                  />
+                </label>
+                <label
+                  class="quick-enquiry-field"
+                  id="quickEnquiryCompanyField"
+                  hidden
+                >
+                  <input
+                    name="company"
+                    autocomplete="organization"
+                    placeholder="Company name"
+                    disabled
                   />
                 </label>
                 <label class="quick-enquiry-field">
@@ -909,6 +930,17 @@
 
     <div class="footer-reveal">
       <section class="cta" id="contact">
+        <video
+          class="cta-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-hidden="true"
+        >
+          <source src="images/16019357_960_540_60fps.mp4" type="video/mp4" />
+        </video>
         <div class="wrap reveal">
           <h2>
             Let’s Bring Your <span class="highlight">Vision to Life</span>
@@ -961,6 +993,36 @@
               >admin@citihomesvic.com.au</a
             >
             <a href="tel:+61397494950">03 9749 4950</a>
+            <div class="footer-social" role="group" aria-label="Social media">
+              <span
+                class="footer-social-icon"
+                role="img"
+                aria-label="Facebook profile link coming soon"
+              >
+                <img src="images/fb.svg" alt="" />
+              </span>
+              <span
+                class="footer-social-icon"
+                role="img"
+                aria-label="Instagram profile link coming soon"
+              >
+                <img src="images/insta.svg" alt="" />
+              </span>
+              <span
+                class="footer-social-icon"
+                role="img"
+                aria-label="LinkedIn profile link coming soon"
+              >
+                <img src="images/linkedin.svg" alt="" />
+              </span>
+              <span
+                class="footer-social-icon"
+                role="img"
+                aria-label="YouTube profile link coming soon"
+              >
+                <img src="images/youtube.svg" alt="" />
+              </span>
+            </div>
           </div>
         </div>
         <div class="wrap legal">
@@ -1020,6 +1082,23 @@
         <p class="full" id="status" role="status"></p>
       </form>
     </dialog>
+    <div class="whatsapp-callout" id="whatsappCallout" role="status" hidden>
+      <a
+        href="https://wa.me/61397494950"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Want to know more?</a
+      >
+    </div>
+    <a
+      class="whatsapp-float"
+      href="https://wa.me/61397494950"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Chat with Citi Homes Vic on WhatsApp"
+    >
+      <img src="images/Whatsapp free icon_Special Flat.svg" alt="" />
+    </a>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="script.js"></script>
   </body>

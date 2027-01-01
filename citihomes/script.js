@@ -52,6 +52,8 @@ document.addEventListener('keydown', e => {
 
 let lastScrollY = window.scrollY;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const ctaVideo = $('.cta-video');
+if (ctaVideo && reduceMotion.matches) ctaVideo.pause();
 if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion.matches) {
   $$('.hero-image-pill').forEach(pill => {
     const image = $('img', pill);
@@ -273,6 +275,25 @@ if (quickEnquiryForm && quickEnquiryStatus) {
   });
 }
 
+const quickEnquiryCompanyField = $('#quickEnquiryCompanyField');
+const quickEnquiryAudienceOptions = $$('input[name="audience"]');
+const quickEnquiryFields = $('.quick-enquiry-fields');
+if (quickEnquiryCompanyField && quickEnquiryAudienceOptions.length && quickEnquiryFields) {
+  const companyInput = $('input', quickEnquiryCompanyField);
+  quickEnquiryAudienceOptions.forEach(option => {
+    option.addEventListener('change', () => {
+      const salesAgentSelected = quickEnquiryAudienceOptions.some(
+        audience => audience.checked && audience.value === 'sales-agent'
+      );
+      quickEnquiryCompanyField.hidden = !salesAgentSelected;
+      quickEnquiryFields.classList.toggle('has-company', salesAgentSelected);
+      companyInput.disabled = !salesAgentSelected;
+      if (!salesAgentSelected) companyInput.value = '';
+      if (quickEnquiryStatus) quickEnquiryStatus.textContent = '';
+    });
+  });
+}
+
 // Broken image fallback; the logo falls back to text
 $$('img').forEach(img => {
   const fail = () => img.hasAttribute('data-logo') ? img.replaceWith('Citi Homes Vic') : img.classList.add('broken');
@@ -283,6 +304,26 @@ $$('img').forEach(img => {
 const year = $('#year');
 if (year) year.textContent = new Date().getFullYear();
 
+const whatsappCallout = $('#whatsappCallout');
+if (whatsappCallout) {
+  function scheduleWhatsappCallout() {
+    if (window.scrollY <= 80) return;
+    removeEventListener('scroll', scheduleWhatsappCallout);
+    setTimeout(() => {
+      whatsappCallout.hidden = false;
+      requestAnimationFrame(() => {
+        whatsappCallout.classList.add('is-visible');
+        setTimeout(() => {
+          whatsappCallout.classList.remove('is-visible');
+          setTimeout(() => { whatsappCallout.hidden = true; }, 250);
+        }, 5000);
+      });
+    }, 3000);
+  }
+
+  addEventListener('scroll', scheduleWhatsappCallout, { passive: true });
+}
+
 // Scroll reveal
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.documentElement.classList.add('js');
@@ -290,4 +331,32 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
     if (en.isIntersecting) { en.target.classList.add('in'); observer.unobserve(en.target); }
   }), { threshold: 0.08 });
   $$('.reveal').forEach(el => observer.observe(el));
+
+  const aboutStats = $('.about-stats');
+  const counters = $$('[data-counter]', aboutStats || document);
+  if (aboutStats && counters.length) {
+    const counterObserver = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      counterObserver.disconnect();
+
+      const duration = 1600;
+      const startTime = performance.now();
+      counters.forEach(counter => {
+        counter.textContent = `${counter.dataset.counterPrefix || ''}0${counter.dataset.counterSuffix || ''}`;
+      });
+
+      function updateCounters(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const easedProgress = 1 - Math.pow(1 - progress, 3);
+        counters.forEach(counter => {
+          const value = Math.round(Number(counter.dataset.counter) * easedProgress);
+          counter.textContent = `${counter.dataset.counterPrefix || ''}${value}${counter.dataset.counterSuffix || ''}`;
+        });
+        if (progress < 1) requestAnimationFrame(updateCounters);
+      }
+
+      requestAnimationFrame(updateCounters);
+    }, { threshold: 0.35 });
+    counterObserver.observe(aboutStats);
+  }
 }
