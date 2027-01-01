@@ -381,7 +381,7 @@ a.phone {
 
 .hero {
   position: relative;
-  min-height: 126svh;
+  min-height: 122svh;
   height: auto;
   overflow: hidden;
   padding-top: clamp(132px, 18vh, 178px);
@@ -413,7 +413,7 @@ a.phone {
 }
 .slides {
   inset: auto 0 0;
-  height: clamp(300px, 52vh, 500px);
+  height: clamp(300px, 62vh, 520px);
   overflow: hidden;
 }
 .hero-copy {
@@ -1329,26 +1329,32 @@ a.phone {
   text-align: center;
 }
 .project-map-marker {
+  position: relative;
+  width: 48px;
+  height: 60px;
   border: 0;
   background: transparent;
 }
 .project-map-marker-inner {
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
   display: block;
-  width: 44px;
-  height: 44px;
-  border: 3px solid var(--white);
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
   border-radius: 50%;
   background: var(--white);
-  box-shadow: 0 2px 8px #12263755;
+  box-shadow: 0 3px 12px rgba(18, 38, 55, 0.4);
 }
-.project-map-marker-inner::after {
+.project-map-marker::after {
   position: absolute;
-  bottom: -7px;
+  top: 41px;
   left: 50%;
-  z-index: -1;
-  width: 12px;
-  height: 12px;
+  z-index: 0;
+  width: 14px;
+  height: 14px;
   border: 2px solid var(--white);
   border-top: 0;
   border-left: 0;
@@ -1357,11 +1363,15 @@ a.phone {
   transform: translateX(-50%) rotate(45deg);
 }
 .project-map-marker-inner img {
+  position: absolute;
+  inset: 4px;
   display: block;
-  width: 100%;
-  height: 100%;
+  width: 40px !important;
+  height: 40px !important;
+  max-width: unset !important;
   border-radius: 50%;
   object-fit: cover;
+  object-position: center;
 }
 @media (min-width: 1151px) {
   .location-rail {

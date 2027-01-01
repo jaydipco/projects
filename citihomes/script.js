@@ -167,9 +167,9 @@ if (projectMapElement) {
       const icon = L.divIcon({
         className: 'project-map-marker',
         html: `<span class="project-map-marker-inner"><img src="${thumbnail.src}" alt=""></span>`,
-        iconSize: [48, 56],
-        iconAnchor: [24, 54],
-        popupAnchor: [0, -46]
+        iconSize: [48, 60],
+        iconAnchor: [24, 58],
+        popupAnchor: [0, -50]
       });
       const marker = L.marker(location.coordinates, {
         title: label,
