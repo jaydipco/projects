@@ -1971,8 +1971,13 @@ label small {
     padding: 16px;
   }
   .building-option h3 {
-    font-size: 19px;
+    font-size: 18px;
   }
+
+  .gallery h3{
+    font-size: 17px;
+  }
+
   .building-option-copy > p:not(.option-number) {
     font-size: 14px;
     margin-bottom: 8px;
@@ -2031,6 +2036,11 @@ label small {
   .values h3{
     font-size: 26px;
   }
+
+  .whatsapp-float{
+    width: 48px;
+    height: 48px;
+  }
 }
 @media (max-width: 430px) {
   :root {
@@ -2052,9 +2062,9 @@ label small {
     font-size: 9px;
     gap: 7px;
   }
-  .hero-meta-item:first-child {
+  /* .hero-meta-item:first-child {
     flex-basis: 100%;
-  }
+  } */
   .hero-meta-separator {
     width: 12px;
   }
